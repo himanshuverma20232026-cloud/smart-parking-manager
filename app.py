@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from functools import wraps
 import math
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder='.')
 app.secret_key = 'hackathon_secret_2024_mca'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///parking.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
