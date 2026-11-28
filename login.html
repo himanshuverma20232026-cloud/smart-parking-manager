@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Login - Smart Parking{% endblock %}
+{% block content %}
+<div style="max-width:400px;margin:50px auto">
+    <div class="card">
+        <h2 style="text-align:center;margin-bottom:15px">🔐 Login</h2>
+        <form method="POST" action="{{ url_for('login') }}">
+            <label>Username</label>
+            <input type="text" name="username" required placeholder="attendant or manager">
+            <label>Password</label>
+            <input type="password" name="password" required placeholder="••••••••">
+            <button class="btn" style="width:100%">Login</button>
+        </form>
+        <div style="margin-top:15px;font-size:13px;background:#f9f9f9;padding:10px;border-radius:4px">
+            <b>Demo Credentials:</b><br>
+            Attendant: attendant / attendant123<br>
+            Manager: manager / manager123<br><br>
+            <b>Security:</b> 3 wrong attempts = 5 min block
+        </div>
+    </div>
+</div>
+{% endblock %}
