@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Attendant Dashboard - Himanshu Verma 35125502023</h2>
+<div class="flex" style="margin:15px 0">
+    <div class="card stat"><h3>{{ free }}</h3><p>Free Slots</p></div>
+    <div class="card stat"><h3>{{ occupied }}</h3><p>Occupied</p></div>
+    <div class="card stat"><h3>{{ car_free }}</h3><p>Car Free</p></div>
+    <div class="card stat"><h3>{{ bike_free }}</h3><p>Bike Free</p></div>
+</div>
+<div class="flex">
+    <div class="card" style="flex:1">
+        <h3>Vehicle Entry</h3>
+        <form method="POST" action="/entry">
+            <label>Vehicle Number</label>
+            <input type="text" name="vehicle_number" required>
+            <label>Type</label>
+            <select name="vehicle_type" required>
+                <option value="Car">Car</option>
+                <option value="Bike">Bike</option>
+            </select>
+            <button class="btn" style="width:100%;background:green">Allot</button>
+        </form>
+    </div>
+    <div class="card" style="flex:1">
+        <h3>Vehicle Exit</h3>
+        <form method="POST" action="/exit">
+            <label>Vehicle Number</label>
+            <input type="text" name="vehicle_number" required>
+            <label>Exit Time (optional)</label>
+            <input type="datetime-local" name="exit_time">
+            <button class="btn" style="width:100%;background:red">Exit & Bill</button>
+        </form>
+    </div>
+</div>
+<div class="card">
+    <h3>Parked Vehicles</h3>
+    <table>
+        <tr><th>Slot</th><th>Type</th><th>Vehicle</th><th>Entry</th></tr>
+        {% for v in parked %}
+        <tr><td>{{ v.slot_number }}</td><td>{{ v.type }}</td><td>{{ v.vehicle_number }}</td><td>{{ v.entry_time }}</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}All Slots{% endblock %}
+{% block content %}
+<h2>Parking Slots Overview - 10 Slots</h2>
+<div class="card">
+    <table>
+        <tr><th>Slot Number</th><th>Type</th><th>Status</th><th>Vehicle Number</th><th>Entry Time</th></tr>
+        {% for s in slots %}
+        <tr style="background: {{ '#d4edda' if s.status=='Occupied' else '#fff' }}">
+            <td><b>{{ s.slot_number }}</b></td>
+            <td>{{ s.type }}</td>
+            <td>{% if s.status == 'Free' %}<span style="color:green">● Free</span>{% else %}<span style="color:red">● Occupied</span>{% endif %}</td>
+            <td>{{ s.vehicle_number or '-' }}</td>
+            <td>{{ s.entry_time.strftime('%d-%m %H:%M') if s.entry_time else '-' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
